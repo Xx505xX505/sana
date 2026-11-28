@@ -25,7 +25,7 @@ Activation tokens are EdDSA JWTs. Required claims include `iss=sana-license-serv
 ## Required desktop implementation
 
 1. Add a dedicated SANA License workbench contribution and an application-scoped license service. Do not reuse GitHub authentication or Microsoft account sign-in.
-2. Generate a stable random device identifier once, store it using the platform secure-storage facility, and send only its SHA-256 hex digest as `deviceId`. Never use raw hardware serials or personally identifying machine attributes.
+2. Generate a stable random device identifier once, store it using the platform secure-storage facility, and send the raw random 32-byte identifier as 64 lowercase hex characters; the service computes its SHA-256 digest for the signed device binding. The client computes the same digest locally only to compare the JWT device claim.. Never use raw hardware serials or personally identifying machine attributes.
 3. Provide explicit Activate, Verify, and Deactivate/Sign out UI states. Never log the license key or activation token.
 4. Verify the JWT signature locally using the pinned Ed25519 public key and validate all required claims, token expiry, product, audience, issuer, version, and device hash. Reject algorithm substitution and malformed/oversized tokens.
 5. Persist the activation token using the platform secure-storage facility (Windows DPAPI-backed safe storage where available); do not describe this as hardware-backed protection.

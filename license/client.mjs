@@ -169,7 +169,7 @@ export class SanaLicenseClient {
     const response = await this.fetch(`${this.apiBaseUrl}/v1/licenses/activate`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ licenseKey: licenseKey.trim(), deviceId: createDeviceIdHash(deviceId) })
+      body: JSON.stringify({ licenseKey: licenseKey.trim(), deviceId })
     });
     const body = await readJsonResponse(response, 'activation');
     if (typeof body.activationToken !== 'string') {
@@ -197,7 +197,7 @@ export class SanaLicenseClient {
     const response = await this.fetch(`${this.apiBaseUrl}/v1/licenses/verify`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ activationToken: token, deviceId: deviceIdHash })
+      body: JSON.stringify({ activationToken: token, deviceId })
     });
     const body = await readJsonResponse(response, 'verification');
     if (body.ok !== true || typeof body.expiresAt !== 'string') {

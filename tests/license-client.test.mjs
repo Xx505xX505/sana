@@ -126,7 +126,7 @@ test('activation stores only a locally verified token', async () => {
   const result = await client.activate('  SANA-TEST-KEY  ');
   assert.equal(result.activated, true);
   assert.equal(request.url, 'https://license.example.test/v1/licenses/activate');
-  assert.equal(JSON.parse(request.options.body).deviceId, deviceHash);
+  assert.equal(JSON.parse(request.options.body).deviceId, deviceId);
   assert.equal(secureStorage.values.get('sana.license.activation-token'), token());
 });
 
@@ -145,6 +145,7 @@ test('online verification checks server status after local signature validation'
       requested = true;
       assert.equal(url.endsWith('/v1/licenses/verify'), true);
       assert.equal(JSON.parse(options.body).activationToken, token());
+      assert.equal(JSON.parse(options.body).deviceId, deviceId);
       return { ok: true, json: async () => ({ ok: true, expiresAt: new Date(now + 3_600_000).toISOString() }) };
     }
   });
