@@ -110,6 +110,17 @@ jobs:
           Write-Host "Using Windows SDK SignTool: $($signTools[0].FullName)"
           Add-Content -Path $env:GITHUB_PATH -Value $signToolDir
 
+      - name: Verify SANA license service endpoint configuration
+        working-directory: sana-config
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'license/service-config.json')) { throw 'SANA License service configuration is missing.' }
+          $licenseConfig = Get-Content 'license/service-config.json' -Raw | ConvertFrom-Json
+          if ($licenseConfig.contractVersion -ne 1) { throw 'Unsupported SANA License contract version.' }
+          if ($licenseConfig.apiBaseUrl -notmatch '^https://') { throw 'SANA License API URL must be an HTTPS endpoint.' }
+          if ($licenseConfig.publicKey -notmatch '-----BEGIN PUBLIC KEY-----') { throw 'SANA License Ed25519 public key is not configured.' }
+          if ($licenseConfig.publicKey -match 'PRIVATE KEY') { throw 'Private keys must never be embedded in the desktop application.' }
+
       - name: Build official VS Code Windows x64 distribution
         working-directory: upstream-vscode
         shell: pwsh
