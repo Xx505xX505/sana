@@ -112,6 +112,7 @@ test('SANA upstream patch removes Copilot onboarding, Agents launch, and managed
     "\t\t} else {",
     "\t\t\tservices.set(IFileManagedSettingsService, new NullFileManagedSettingsService());",
     "\t\t}",
+    "",
     ""
   ].join('\n'));
 
