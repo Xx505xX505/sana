@@ -121,7 +121,7 @@ test('SANA upstream patch removes Copilot onboarding, Agents launch, and managed
     "import { OnboardingVariationA } from './onboardingVariationA.js';",
     "",
     "registerSingleton(IOnboardingService, OnboardingVariationA, InstantiationType.Delayed);"
-  ].join('\n'));
+  ].join('\n') + '\n');
 
   const result = spawnSync(process.execPath, [patchScript], {
     encoding: 'utf8',
