@@ -74,6 +74,7 @@ test('SANA upstream patch removes Copilot onboarding, Agents launch, and managed
     "\t\t\t}, newSessionLink.workspaceUri, undefined, AgentsWindowOpenSource.Link, false, newSessionLink.draft);",
     "\t\t\treturn windows.length > 0;",
     "\t\t}",
+    "",
     ""
   ].join('\n'));
 
