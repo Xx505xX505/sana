@@ -182,6 +182,18 @@ jobs:
           Write-Host "Verified application executable: $($exe.FullName)"
           Write-Host 'Packaged Copilot extension folders are absent.'
 
+      - name: Generate SANA software bill of materials
+        working-directory: sana-config
+        shell: pwsh
+        env:
+          SANA_PACKAGE_DIR: ../upstream-vscode/VSCode-win32-x64
+          SANA_SBOM_OUTPUT: ../sana-sbom.cdx.json
+          SANA_PRODUCT_VERSION: ${{ github.sha }}
+        run: |
+          node --check build/create-sbom.mjs
+          node build/create-sbom.mjs
+          if (-not (Test-Path '../sana-sbom.cdx.json')) { throw 'SANA SBOM was not created.' }
+
       - name: Upload unsigned engineering build
         uses: actions/upload-artifact@v7.0.2
         with:
